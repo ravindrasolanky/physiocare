@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: physiocare-backend-test
+
+  # Testcontainers PostgreSQL
+  datasource:
+    url: jdbc:tc:postgresql:16:///physiocare_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: test
+    password: test
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: false
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+  threads:
+    virtual:
+      enabled: true
+
+# Test-specific JWT config
+app:
+  jwt:
+    secret: test-secret-key-for-testing-only-min-32-characters-long
+    access-token-expiry-ms: 3600000
+    refresh-token-expiry-ms: 604800000
+    issuer: physiocare-test
+
+# Disable actuator endpoints in tests
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Logging for tests
+logging:
+  level:
+    com.physiocare: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG

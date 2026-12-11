@@ -1,0 +1,44 @@
+import { useAuthStore } from '@/stores/authStore'
+
+export function PatientsPage() {
+  const { user } = useAuthStore()
+
+  return (
+    <div className="space-y-6">
+      <div className="page-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="page-title">Patients</h1>
+          <p className="page-subtitle">Manage patient records and medical history</p>
+        </div>
+        {user?.permissions.includes('PATIENT_CREATE') && (
+          <a href="/patients/new" className="btn-primary">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            New Patient
+          </a>
+        )}
+      </div>
+
+      <div className="card">
+        <div className="card-body">
+          <div className="text-center py-12 text-gray-500">
+            <svg className="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <p className="mt-2 text-lg">No patients yet</p>
+            <p className="mt-1">Get started by adding your first patient</p>
+            {user?.permissions.includes('PATIENT_CREATE') && (
+              <a href="/patients/new" className="mt-4 inline-flex items-center gap-2 text-primary hover:underline font-medium">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                Add Patient
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

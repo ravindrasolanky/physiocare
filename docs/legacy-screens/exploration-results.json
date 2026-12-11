@@ -1,0 +1,5813 @@
+{
+  "metadata": {
+    "baseUrl": "http://127.0.0.1:8000",
+    "timestamp": "2026-12-10T07:19:54.599Z",
+    "users": {
+      "admin": {
+        "email": "admin@physio.local",
+        "password": "admin123",
+        "role": "admin"
+      },
+      "therapist1": {
+        "email": "rajesh.physio@physio.local",
+        "password": "password",
+        "role": "therapist"
+      },
+      "therapist2": {
+        "email": "ananya.physio@physio.local",
+        "password": "password",
+        "role": "therapist"
+      },
+      "receptionist": {
+        "email": "reception@physio.local",
+        "password": "password",
+        "role": "receptionist"
+      }
+    }
+  },
+  "pages": [
+    {
+      "routeName": "login",
+      "role": "guest",
+      "url": "http://127.0.0.1:8000/login",
+      "title": "Login - PhysioCare Clinic Management",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/login",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": true,
+              "placeholder": "doctor@physiocare.com",
+              "label": ""
+            },
+            {
+              "name": "password",
+              "type": "password",
+              "required": true,
+              "placeholder": "••••••••",
+              "label": ""
+            },
+            {
+              "name": "remember",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Remember this device"
+            }
+          ]
+        }
+      ],
+      "navLinks": [],
+      "buttons": [
+        {
+          "text": "Secure Sign In",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "👑 Admin",
+          "type": "button",
+          "href": null,
+          "onclick": "function onclick(event) {\nfillDemo('admin@physio.local', 'admin123')\n}"
+        },
+        {
+          "text": "🩺 Doctor",
+          "type": "button",
+          "href": null,
+          "onclick": "function onclick(event) {\nfillDemo('rajesh.physio@physio.local', 'password')\n}"
+        },
+        {
+          "text": "📋 Front Desk",
+          "type": "button",
+          "href": null,
+          "onclick": "function onclick(event) {\nfillDemo('reception@physio.local', 'password')\n}"
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:19:59.488Z"
+    },
+    {
+      "routeName": "patients.index",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/patients",
+      "title": "Patients EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "get",
+          "fields": [
+            {
+              "name": "search",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Amit Verma, 98450..., PHY-2026...",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Directory",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Patient Details",
+            "Contact & Location",
+            "Active Package / Sessions",
+            "Condition / Diagnosis",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 3
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:08.986Z"
+    },
+    {
+      "routeName": "patients.create",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/patients/create",
+      "title": "Register Patient - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "first_name",
+              "type": "text",
+              "required": true,
+              "placeholder": "e.g. Ramesh",
+              "label": ""
+            },
+            {
+              "name": "last_name",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Sharma",
+              "label": ""
+            },
+            {
+              "name": "gender",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "age",
+              "type": "number",
+              "required": false,
+              "placeholder": "e.g. 45",
+              "label": ""
+            },
+            {
+              "name": "dob",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "blood_group",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. O+",
+              "label": ""
+            },
+            {
+              "name": "phone",
+              "type": "text",
+              "required": true,
+              "placeholder": "+91 98765 43210",
+              "label": ""
+            },
+            {
+              "name": "alternate_phone",
+              "type": "text",
+              "required": false,
+              "placeholder": "Relation / Phone",
+              "label": ""
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": false,
+              "placeholder": "patient@example.com",
+              "label": ""
+            },
+            {
+              "name": "occupation",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Desk Job, Athlete, Retired",
+              "label": ""
+            },
+            {
+              "name": "address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Flat No, Building Name, Street / Sector...",
+              "label": ""
+            },
+            {
+              "name": "landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Opp. City Metro / Behind Apollo Clinic",
+              "label": ""
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "medical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Lumbar disc herniation, post-stroke hemiplegia, frozen shoulder...",
+              "label": ""
+            },
+            {
+              "name": "surgical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Left Knee Replacement 3 weeks ago, metal plates in ankle...",
+              "label": ""
+            },
+            {
+              "name": "allergies",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Tape adhesives, pain relief gels",
+              "label": ""
+            },
+            {
+              "name": "referral_source",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Dr. K. Mehta (Ortho), Walk-in, Google",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Complete Registration & Create EMR",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:11.959Z"
+    },
+    {
+      "routeName": "patients.show",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/patients/1",
+      "title": "Amit Verma - Patient EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Date",
+            "Type",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 1
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:14.943Z"
+    },
+    {
+      "routeName": "patients.edit",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/patients/1/edit",
+      "title": "Edit Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients/1",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "_method",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "first_name",
+              "type": "text",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "last_name",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "gender",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "age",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "dob",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "blood_group",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "phone",
+              "type": "text",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "emergency_contact_phone",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "medical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "surgical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Save Changes",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:17.892Z"
+    },
+    {
+      "routeName": "appointments.index",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/appointments",
+      "title": "Appointments & Home Visits - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "get",
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "location",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Visits",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Apt # & Time",
+            "Patient Details",
+            "Location & Travel Fee",
+            "Assigned Therapist",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 4
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:20.872Z"
+    },
+    {
+      "routeName": "appointments.create",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/appointments/create",
+      "title": "Schedule Appointment / Home Visit - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "service_location",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "🏥 In-Clinic Appointment\n                        \n                        Patient visits center • Waiting token assigned"
+            },
+            {
+              "name": "service_location",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "🚗 Home Service Visit\n                        \n                        Therapist travels to patient • Travel fee added"
+            },
+            {
+              "name": "home_address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Full residential address for therapist navigation",
+              "label": ""
+            },
+            {
+              "name": "home_landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Near Metro / Opp. Park",
+              "label": ""
+            },
+            {
+              "name": "travel_distance_km",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_charge",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_buffer_minutes",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "service_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "appointment_date",
+              "type": "date",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "start_time",
+              "type": "time",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "end_time",
+              "type": "time",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "notes",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Bring portable IFT unit, post-op dressing check, wheelchair access required...",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Confirm & Book Appointment",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:23.848Z"
+    },
+    {
+      "routeName": "sessions.index",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/sessions",
+      "title": "Treatment Sessions - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Session # & Date",
+            "Patient Details",
+            "Therapist",
+            "Location",
+            "Pain (VAS)",
+            "Billing & Payment",
+            "Details"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:26.800Z"
+    },
+    {
+      "routeName": "sessions.create",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/sessions/create",
+      "title": "Record Treatment Session & Attendance - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/sessions",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "session_date",
+              "type": "date",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "service_location",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "current_pain_vas",
+              "type": "range",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "IFT (Interferential Therapy)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Ultrasound Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "TENS Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Dry Needling"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Manual Therapy / Mobilization"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cervical / Lumbar Traction"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cryotherapy / Ice Pack"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Thermotherapy (Hot Pack)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Kinesiology Taping"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cupping Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Therapeutic Exercise"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Gait Training"
+            },
+            {
+              "name": "exercises_done",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Pelvic bridges (3x10), Quad sets, Wall slides...",
+              "label": ""
+            },
+            {
+              "name": "therapist_notes",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Swelling reduced, ROM improved by 10 deg, patient tolerated needling well...",
+              "label": ""
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 1: Deduct from Active Package\n                                                    \n                    \n                    \n                        Punches 1 session attendance from the patient's prepaid package (Zero extra fees billed)."
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 2: Bill Per Session (Pay-As-You-Go)\n                    \n                    \n                        Instantly generates a single session invoice (Session fee + Home travel + Consumables)."
+            },
+            {
+              "name": "session_fee",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_charge",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "consumables_amount",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "collect_payment_now",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Collect & Settle Payment Now (Issue Paid Receipt)"
+            },
+            {
+              "name": "payment_method",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Complete Session & Generate Invoice",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:29.775Z"
+    },
+    {
+      "routeName": "sessions.show",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/sessions/1",
+      "title": "Session #3 - Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:32.648Z"
+    },
+    {
+      "routeName": "billing.index",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/billing",
+      "title": "Billing & Invoices - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Patient Details",
+            "Billing Type",
+            "Breakdown (Session + Travel)",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:35.607Z"
+    },
+    {
+      "routeName": "billing.create-package",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/billing/packages/create",
+      "title": "Sell Treatment Package - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/billing/packages",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "package_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "displayPrice",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "discount_amount",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "payment_method",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "transaction_reference",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. UPI Ref #839401",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Generate Invoice & Settle Package",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:40.154Z"
+    },
+    {
+      "routeName": "exercises.index",
+      "role": "admin",
+      "url": "http://127.0.0.1:8000/exercises",
+      "title": "Exercise Library & Digital Home Care - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises",
+          "method": "get",
+          "fields": [
+            {
+              "name": "target",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "category",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinic Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Library",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:43.106Z"
+    },
+    {
+      "routeName": "patients.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/patients",
+      "title": "Patients EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "get",
+          "fields": [
+            {
+              "name": "search",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Amit Verma, 98450..., PHY-2026...",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Directory",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Patient Details",
+            "Contact & Location",
+            "Active Package / Sessions",
+            "Condition / Diagnosis",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 3
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:56.396Z"
+    },
+    {
+      "routeName": "patients.show",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/patients/1",
+      "title": "Amit Verma - Patient EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Date",
+            "Type",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 1
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:20:59.408Z"
+    },
+    {
+      "routeName": "appointments.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/appointments",
+      "title": "Appointments & Home Visits - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "get",
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "location",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Visits",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Apt # & Time",
+            "Patient Details",
+            "Location & Travel Fee",
+            "Assigned Therapist",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 4
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:02.373Z"
+    },
+    {
+      "routeName": "sessions.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions",
+      "title": "Treatment Sessions - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Session # & Date",
+            "Patient Details",
+            "Therapist",
+            "Location",
+            "Pain (VAS)",
+            "Billing & Payment",
+            "Details"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:05.287Z"
+    },
+    {
+      "routeName": "sessions.create",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions/create",
+      "title": "Record Treatment Session & Attendance - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/sessions",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "session_date",
+              "type": "date",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "service_location",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "current_pain_vas",
+              "type": "range",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "IFT (Interferential Therapy)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Ultrasound Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "TENS Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Dry Needling"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Manual Therapy / Mobilization"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cervical / Lumbar Traction"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cryotherapy / Ice Pack"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Thermotherapy (Hot Pack)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Kinesiology Taping"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cupping Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Therapeutic Exercise"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Gait Training"
+            },
+            {
+              "name": "exercises_done",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Pelvic bridges (3x10), Quad sets, Wall slides...",
+              "label": ""
+            },
+            {
+              "name": "therapist_notes",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Swelling reduced, ROM improved by 10 deg, patient tolerated needling well...",
+              "label": ""
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 1: Deduct from Active Package\n                                                    \n                    \n                    \n                        Punches 1 session attendance from the patient's prepaid package (Zero extra fees billed)."
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 2: Bill Per Session (Pay-As-You-Go)\n                    \n                    \n                        Instantly generates a single session invoice (Session fee + Home travel + Consumables)."
+            },
+            {
+              "name": "session_fee",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_charge",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "consumables_amount",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "collect_payment_now",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Collect & Settle Payment Now (Issue Paid Receipt)"
+            },
+            {
+              "name": "payment_method",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Complete Session & Generate Invoice",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:08.215Z"
+    },
+    {
+      "routeName": "sessions.show",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions/1",
+      "title": "Session #3 - Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:11.135Z"
+    },
+    {
+      "routeName": "exercises.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/exercises",
+      "title": "Exercise Library & Digital Home Care - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises",
+          "method": "get",
+          "fields": [
+            {
+              "name": "target",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "category",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Library",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:14.034Z"
+    },
+    {
+      "routeName": "patients.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/patients",
+      "title": "Patients EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "get",
+          "fields": [
+            {
+              "name": "search",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Amit Verma, 98450..., PHY-2026...",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Directory",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Patient Details",
+            "Contact & Location",
+            "Active Package / Sessions",
+            "Condition / Diagnosis",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 3
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:25.898Z"
+    },
+    {
+      "routeName": "patients.show",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/patients/1",
+      "title": "Amit Verma - Patient EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Date",
+            "Type",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 1
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:28.927Z"
+    },
+    {
+      "routeName": "appointments.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/appointments",
+      "title": "Appointments & Home Visits - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "get",
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "location",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Visits",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Apt # & Time",
+            "Patient Details",
+            "Location & Travel Fee",
+            "Assigned Therapist",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 4
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:31.893Z"
+    },
+    {
+      "routeName": "sessions.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions",
+      "title": "Treatment Sessions - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Session # & Date",
+            "Patient Details",
+            "Therapist",
+            "Location",
+            "Pain (VAS)",
+            "Billing & Payment",
+            "Details"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:34.791Z"
+    },
+    {
+      "routeName": "sessions.create",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions/create",
+      "title": "Record Treatment Session & Attendance - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/sessions",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "session_date",
+              "type": "date",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "service_location",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "current_pain_vas",
+              "type": "range",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "IFT (Interferential Therapy)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Ultrasound Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "TENS Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Dry Needling"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Manual Therapy / Mobilization"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cervical / Lumbar Traction"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cryotherapy / Ice Pack"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Thermotherapy (Hot Pack)"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Kinesiology Taping"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Cupping Therapy"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Therapeutic Exercise"
+            },
+            {
+              "name": "modalities_used[]",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Gait Training"
+            },
+            {
+              "name": "exercises_done",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Pelvic bridges (3x10), Quad sets, Wall slides...",
+              "label": ""
+            },
+            {
+              "name": "therapist_notes",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Swelling reduced, ROM improved by 10 deg, patient tolerated needling well...",
+              "label": ""
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 1: Deduct from Active Package\n                                                    \n                    \n                    \n                        Punches 1 session attendance from the patient's prepaid package (Zero extra fees billed)."
+            },
+            {
+              "name": "billing_type",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "Option 2: Bill Per Session (Pay-As-You-Go)\n                    \n                    \n                        Instantly generates a single session invoice (Session fee + Home travel + Consumables)."
+            },
+            {
+              "name": "session_fee",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_charge",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "consumables_amount",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "collect_payment_now",
+              "type": "checkbox",
+              "required": false,
+              "placeholder": "",
+              "label": "Collect & Settle Payment Now (Issue Paid Receipt)"
+            },
+            {
+              "name": "payment_method",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Complete Session & Generate Invoice",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:37.665Z"
+    },
+    {
+      "routeName": "sessions.show",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/sessions/1",
+      "title": "Session #3 - Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:40.627Z"
+    },
+    {
+      "routeName": "exercises.index",
+      "role": "therapist",
+      "url": "http://127.0.0.1:8000/exercises",
+      "title": "Exercise Library & Digital Home Care - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises",
+          "method": "get",
+          "fields": [
+            {
+              "name": "target",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "category",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/exercises/prescribe",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "exercise_id",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "sets",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "repetitions",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "hold_seconds",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "frequency_times_daily",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Clinical Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "My Schedule & Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Treatment Sessions",
+          "href": "http://127.0.0.1:8000/sessions"
+        },
+        {
+          "text": "Exercise Library",
+          "href": "http://127.0.0.1:8000/exercises"
+        },
+        {
+          "text": "+ Log Treatment Session",
+          "href": "http://127.0.0.1:8000/sessions/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Library",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Prescribe to Patient Home Program →",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:43.556Z"
+    },
+    {
+      "routeName": "patients.index",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/patients",
+      "title": "Patients EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "get",
+          "fields": [
+            {
+              "name": "search",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Amit Verma, 98450..., PHY-2026...",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Directory",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Patient Details",
+            "Contact & Location",
+            "Active Package / Sessions",
+            "Condition / Diagnosis",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 3
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:55.047Z"
+    },
+    {
+      "routeName": "patients.create",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/patients/create",
+      "title": "Register Patient - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "first_name",
+              "type": "text",
+              "required": true,
+              "placeholder": "e.g. Ramesh",
+              "label": ""
+            },
+            {
+              "name": "last_name",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Sharma",
+              "label": ""
+            },
+            {
+              "name": "gender",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "age",
+              "type": "number",
+              "required": false,
+              "placeholder": "e.g. 45",
+              "label": ""
+            },
+            {
+              "name": "dob",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "blood_group",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. O+",
+              "label": ""
+            },
+            {
+              "name": "phone",
+              "type": "text",
+              "required": true,
+              "placeholder": "+91 98765 43210",
+              "label": ""
+            },
+            {
+              "name": "alternate_phone",
+              "type": "text",
+              "required": false,
+              "placeholder": "Relation / Phone",
+              "label": ""
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": false,
+              "placeholder": "patient@example.com",
+              "label": ""
+            },
+            {
+              "name": "occupation",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Desk Job, Athlete, Retired",
+              "label": ""
+            },
+            {
+              "name": "address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Flat No, Building Name, Street / Sector...",
+              "label": ""
+            },
+            {
+              "name": "landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Opp. City Metro / Behind Apollo Clinic",
+              "label": ""
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "medical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Lumbar disc herniation, post-stroke hemiplegia, frozen shoulder...",
+              "label": ""
+            },
+            {
+              "name": "surgical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Left Knee Replacement 3 weeks ago, metal plates in ankle...",
+              "label": ""
+            },
+            {
+              "name": "allergies",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Tape adhesives, pain relief gels",
+              "label": ""
+            },
+            {
+              "name": "referral_source",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Dr. K. Mehta (Ortho), Walk-in, Google",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Complete Registration & Create EMR",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:21:57.988Z"
+    },
+    {
+      "routeName": "patients.show",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/patients/1",
+      "title": "Amit Verma - Patient EMR - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Date",
+            "Type",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 1
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:00.950Z"
+    },
+    {
+      "routeName": "patients.edit",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/patients/1/edit",
+      "title": "Edit Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/patients/1",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "_method",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "first_name",
+              "type": "text",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "last_name",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "gender",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "age",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "dob",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "blood_group",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "phone",
+              "type": "text",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "emergency_contact_phone",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "medical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "surgical_history",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Save Changes",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:03.905Z"
+    },
+    {
+      "routeName": "appointments.index",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/appointments",
+      "title": "Appointments & Home Visits - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "get",
+          "fields": [
+            {
+              "name": "date",
+              "type": "date",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "location",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Filter Visits",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Apt # & Time",
+            "Patient Details",
+            "Location & Travel Fee",
+            "Assigned Therapist",
+            "Status",
+            "Actions"
+          ],
+          "rowCount": 4
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:06.836Z"
+    },
+    {
+      "routeName": "appointments.create",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/appointments/create",
+      "title": "Schedule Appointment / Home Visit - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/appointments",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "service_location",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "🏥 In-Clinic Appointment\n                        \n                        Patient visits center • Waiting token assigned"
+            },
+            {
+              "name": "service_location",
+              "type": "radio",
+              "required": false,
+              "placeholder": "",
+              "label": "🚗 Home Service Visit\n                        \n                        Therapist travels to patient • Travel fee added"
+            },
+            {
+              "name": "home_address",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Full residential address for therapist navigation",
+              "label": ""
+            },
+            {
+              "name": "home_landmark",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. Near Metro / Opp. Park",
+              "label": ""
+            },
+            {
+              "name": "travel_distance_km",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_charge",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "travel_buffer_minutes",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "therapist_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "service_id",
+              "type": "select",
+              "required": false,
+              "label": ""
+            },
+            {
+              "name": "appointment_date",
+              "type": "date",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "start_time",
+              "type": "time",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "end_time",
+              "type": "time",
+              "required": true,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "notes",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "e.g. Bring portable IFT unit, post-op dressing check, wheelchair access required...",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Confirm & Book Appointment",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:09.781Z"
+    },
+    {
+      "routeName": "sessions.index",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/sessions",
+      "title": "Treatment Sessions - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Session # & Date",
+            "Patient Details",
+            "Therapist",
+            "Location",
+            "Pain (VAS)",
+            "Billing & Payment",
+            "Details"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:12.717Z"
+    },
+    {
+      "routeName": "sessions.show",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/sessions/1",
+      "title": "Session #3 - Amit Verma - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:15.662Z"
+    },
+    {
+      "routeName": "billing.index",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/billing",
+      "title": "Billing & Invoices - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Invoice #",
+            "Patient Details",
+            "Billing Type",
+            "Breakdown (Session + Travel)",
+            "Total Amount",
+            "Status",
+            "View / Receipt"
+          ],
+          "rowCount": 2
+        }
+      ],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:18.548Z"
+    },
+    {
+      "routeName": "billing.create-package",
+      "role": "receptionist",
+      "url": "http://127.0.0.1:8000/billing/packages/create",
+      "title": "Sell Treatment Package - Physiotherapy & Rehab Center",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/logout",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "action": "http://127.0.0.1:8000/billing/packages",
+          "method": "post",
+          "fields": [
+            {
+              "name": "_token",
+              "type": "hidden",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "patient_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "package_id",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "displayPrice",
+              "type": "text",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "discount_amount",
+              "type": "number",
+              "required": false,
+              "placeholder": "",
+              "label": ""
+            },
+            {
+              "name": "payment_method",
+              "type": "select",
+              "required": true,
+              "label": ""
+            },
+            {
+              "name": "transaction_reference",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. UPI Ref #839401",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "navLinks": [
+        {
+          "text": "PhysioCare\n                    \n                    Rehab & Home EMR",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Front Desk Dashboard",
+          "href": "http://127.0.0.1:8000/"
+        },
+        {
+          "text": "Patients Directory",
+          "href": "http://127.0.0.1:8000/patients"
+        },
+        {
+          "text": "Appointments & Home Visits",
+          "href": "http://127.0.0.1:8000/appointments"
+        },
+        {
+          "text": "Billing & Invoices",
+          "href": "http://127.0.0.1:8000/billing"
+        },
+        {
+          "text": "Register Patient",
+          "href": "http://127.0.0.1:8000/patients/create"
+        },
+        {
+          "text": "Schedule Visit",
+          "href": "http://127.0.0.1:8000/appointments/create"
+        },
+        {
+          "text": "Desk Collections",
+          "href": "http://127.0.0.1:8000/billing"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Log Out",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        },
+        {
+          "text": "Generate Invoice & Settle Package",
+          "type": "button",
+          "href": null,
+          "onclick": null
+        }
+      ],
+      "tables": [],
+      "alerts": [],
+      "timestamp": "2026-12-10T07:22:23.192Z"
+    }
+  ],
+  "errors": [
+    {
+      "routeName": "dashboard",
+      "url": "/dashboard",
+      "error": "Error page",
+      "role": "admin"
+    },
+    {
+      "routeName": "billing.show",
+      "url": "/billing/1",
+      "error": "Error page",
+      "role": "admin"
+    },
+    {
+      "routeName": "exercises.prescribe",
+      "url": "/exercises/1/prescribe",
+      "error": "Error page",
+      "role": "admin"
+    },
+    {
+      "routeName": "dashboard",
+      "url": "/dashboard",
+      "error": "Error page",
+      "role": "therapist"
+    },
+    {
+      "routeName": "exercises.prescribe",
+      "url": "/exercises/1/prescribe",
+      "error": "Error page",
+      "role": "therapist"
+    },
+    {
+      "routeName": "dashboard",
+      "url": "/dashboard",
+      "error": "Error page",
+      "role": "therapist"
+    },
+    {
+      "routeName": "exercises.prescribe",
+      "url": "/exercises/1/prescribe",
+      "error": "Error page",
+      "role": "therapist"
+    },
+    {
+      "routeName": "dashboard",
+      "url": "/dashboard",
+      "error": "Error page",
+      "role": "receptionist"
+    },
+    {
+      "routeName": "billing.show",
+      "url": "/billing/1",
+      "error": "Error page",
+      "role": "receptionist"
+    }
+  ]
+}
