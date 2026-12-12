@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { MemoryRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -68,7 +68,7 @@ const TestRoutes = ({
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter initialEntries={[initialPath]}>
+      <MemoryRouter initialEntries={[initialPath]}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -87,7 +87,7 @@ const TestRoutes = ({
             <Route index element={children} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </MemoryRouter>
     </QueryClientProvider>
   );
 };
@@ -112,7 +112,7 @@ const TestProtectedRoute = ({
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter initialEntries={[initialPath]}>
+      <MemoryRouter initialEntries={[initialPath]}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -131,7 +131,7 @@ const TestProtectedRoute = ({
             <Route index element={children} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </MemoryRouter>
     </QueryClientProvider>
   );
 };

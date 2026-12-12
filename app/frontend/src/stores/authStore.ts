@@ -143,6 +143,9 @@ export const useAuthStore = create<AuthState>()(
           return
         }
 
+        // Seed store with tokens from localStorage so refreshAccessToken can read them
+        set({ accessToken, refreshToken })
+
         // Check if token is expired
         if (expiresAt && Date.now() > parseInt(expiresAt)) {
           // Try to refresh

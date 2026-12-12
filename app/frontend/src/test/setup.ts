@@ -1,12 +1,15 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
-// Mock localStorage
+// Mock localStorage with actual storage behavior (plain functions so vi.resetAllMocks doesn't strip them)
+const store: Record<string, string> = {};
+
 const localStorageMock = {
-  getItem: vi.fn(),
-  setItem: vi.fn(),
-  removeItem: vi.fn(),
-  clear: vi.fn(),
+  getItem: (key: string) => store[key] ?? null,
+  setItem: (key: string, value: string) => { store[key] = value; },
+  removeItem: (key: string) => { delete store[key]; },
+  clear: () => { Object.keys(store).forEach(key => delete store[key]); },
+  getStore: () => store,
 };
 
 Object.defineProperty(window, 'localStorage', {
