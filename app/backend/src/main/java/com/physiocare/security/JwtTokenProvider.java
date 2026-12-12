@@ -7,12 +7,15 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +25,7 @@ import java.util.stream.Collectors;
 @Component
 public class JwtTokenProvider {
 
+    private static final Logger logger = LoggerFactory.getLogger(JwtTokenProvider.class);
     private final JwtProperties jwtProperties;
     private SecretKey key;
 
@@ -31,7 +35,9 @@ public class JwtTokenProvider {
 
     @PostConstruct
     public void init() {
-        this.key = Keys.hmacShaKeyFor(jwtProperties.getSecret().getBytes(StandardCharsets.UTF_8));
+        String secret = jwtProperties.getSecret();
+        logger.debug("JWT secret loaded, length: {}", secret != null ? secret.length() : 0);
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
     public String generateToken(UserDetails userDetails) {
@@ -46,7 +52,8 @@ public class JwtTokenProvider {
                 "role", customUserDetails.getRole()
         );
 
-        return Jwts.builder()
+        logger.debug("Generating token with key length: {}", key.getEncoded().length);
+        String token = Jwts.builder()
                 .claims(claims)
                 .subject(userDetails.getUsername())
                 .issuer(jwtProperties.getIssuer())
@@ -54,6 +61,8 @@ public class JwtTokenProvider {
                 .expiration(new Date(System.currentTimeMillis() + jwtProperties.getAccessTokenExpiryMs()))
                 .signWith(key)
                 .compact();
+        logger.debug("Generated token: {}", token.substring(0, Math.min(50, token.length())) + "...");
+        return token;
     }
 
     public String generateRefreshToken(UserDetails userDetails) {
@@ -68,16 +77,22 @@ public class JwtTokenProvider {
 
     public boolean validateToken(String token) {
         try {
+            logger.debug("Validating token with issuer: {}, key length: {}, key hash: {}",
+                jwtProperties.getIssuer(),
+                key.getEncoded().length,
+                Arrays.hashCode(key.getEncoded()));
             Jwts.parser()
                     .verifyWith(key)
                     .requireIssuer(jwtProperties.getIssuer())
                     .build()
                     .parseSignedClaims(token);
+            logger.debug("Token validation successful");
             return true;
         } catch (ExpiredJwtException e) {
-            // Token expired - this is expected for refresh tokens
+            logger.warn("JWT token expired: {}", e.getMessage());
             return false;
         } catch (JwtException | IllegalArgumentException e) {
+            logger.warn("JWT token validation failed: {} - {}", e.getClass().getSimpleName(), e.getMessage());
             return false;
         }
     }

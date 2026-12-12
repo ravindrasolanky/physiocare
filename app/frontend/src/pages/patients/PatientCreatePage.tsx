@@ -1,7 +1,118 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useAuthStore } from '@/stores/authStore'
+import { patientApi, type PatientCreateRequest } from '@/api/patientApi'
+
+const patientCreateSchema = z.object({
+  firstName: z.string().min(1, 'First name is required').max(100, 'First name must be 100 characters or less'),
+  lastName: z.string().min(1, 'Last name is required').max(100, 'Last name must be 100 characters or less'),
+  gender: z.enum(['MALE', 'FEMALE', 'OTHER'], { required_error: 'Gender is required' }),
+  dateOfBirth: z.string().min(1, 'Date of birth is required').refine((val) => {
+    const date = new Date(val)
+    const today = new Date()
+    return date < today
+  }, 'Date of birth must be in the past'),
+  bloodGroup: z.string().max(10, 'Blood group must be 10 characters or less').optional(),
+  phone: z.string().min(1, 'Phone is required').regex(/^[0-9]{10}$/, 'Phone must be 10 digits'),
+  email: z.string().email('Invalid email address').max(255, 'Email must be 255 characters or less').optional().or(z.literal('')),
+  address: z.string().max(500, 'Address must be 500 characters or less').optional(),
+  emergencyContactName: z.string().max(100, 'Emergency contact name must be 100 characters or less').optional(),
+  emergencyContactPhone: z.string().max(20, 'Emergency contact phone must be 20 characters or less').optional(),
+  emergencyContactRelation: z.string().max(50, 'Emergency contact relation must be 50 characters or less').optional(),
+  medicalHistory: z.string().max(2000, 'Medical history must be 2000 characters or less').optional(),
+  surgicalHistory: z.string().max(2000, 'Surgical history must be 2000 characters or less').optional(),
+  allergies: z.string().max(2000, 'Allergies must be 2000 characters or less').optional(),
+})
+
+type PatientCreateFormData = z.infer<typeof patientCreateSchema>
 
 export function PatientCreatePage() {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const { user } = useAuthStore()
+
+  const [localError, setLocalError] = useState<string | null>(null)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setError,
+  } = useForm<PatientCreateFormData>({
+    resolver: zodResolver(patientCreateSchema),
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+      gender: 'MALE',
+      dateOfBirth: '',
+      bloodGroup: '',
+      phone: '',
+      email: '',
+      address: '',
+      emergencyContactName: '',
+      emergencyContactPhone: '',
+      emergencyContactRelation: '',
+      medicalHistory: '',
+      surgicalHistory: '',
+      allergies: '',
+    },
+  })
+
+  const createMutation = useMutation({
+    mutationFn: (data: PatientCreateRequest) => patientApi.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['patients'] })
+      navigate('/patients')
+    },
+    onError: (err: any) => {
+      const detail = err.response?.data?.detail
+      if (detail) {
+        setLocalError(detail)
+      } else if (err.response?.data?.errors) {
+        // Handle field-level validation errors from backend
+        const fieldErrors = err.response.data.errors
+        Object.entries(fieldErrors).forEach(([field, message]) => {
+          setError(field as keyof PatientCreateFormData, { type: 'server', message: message as string })
+        })
+      } else {
+        setLocalError(err.message || 'Failed to create patient')
+      }
+    },
+  })
+
+  const onSubmit = (formData: PatientCreateFormData) => {
+    setLocalError(null)
+
+    const submitData: PatientCreateRequest = {
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      gender: formData.gender,
+      dateOfBirth: formData.dateOfBirth,
+      bloodGroup: formData.bloodGroup || undefined,
+      phone: formData.phone,
+      email: formData.email || undefined,
+      address: formData.address || undefined,
+      emergencyContactName: formData.emergencyContactName || undefined,
+      emergencyContactPhone: formData.emergencyContactPhone || undefined,
+      emergencyContactRelation: formData.emergencyContactRelation || undefined,
+      medicalHistory: formData.medicalHistory || undefined,
+      surgicalHistory: formData.surgicalHistory || undefined,
+      allergies: formData.allergies || undefined,
+      clinicId: user?.clinicId || 1,
+    }
+
+    createMutation.mutate(submitData)
+  }
+
+  const genderOptions = [
+    { value: 'MALE', label: 'Male' },
+    { value: 'FEMALE', label: 'Female' },
+    { value: 'OTHER', label: 'Other' },
+  ]
 
   return (
     <div className="space-y-6">
@@ -13,6 +124,7 @@ export function PatientCreatePage() {
         <button
           onClick={() => navigate(-1)}
           className="btn-secondary"
+          disabled={isSubmitting}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -22,15 +134,258 @@ export function PatientCreatePage() {
       </div>
 
       <div className="card">
-        <div className="card-body">
-          <div className="text-center py-12 text-gray-500">
-            <svg className="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1zm6-6h6" />
-            </svg>
-            <p className="mt-2 text-lg">Patient registration form</p>
-            <p className="mt-1">Implement multi-step patient creation form with validation</p>
+        <form onSubmit={handleSubmit(onSubmit)} className="card-body space-y-6" noValidate>
+          {localError && (
+            <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm" role="alert">
+              {localError}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="md:col-span-2">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
+            </div>
+
+            <div>
+              <label htmlFor="firstName" className="label">First Name *</label>
+              <input
+                id="firstName"
+                type="text"
+                {...register('firstName')}
+                className={`input ${errors.firstName ? 'input-error' : ''}`}
+                placeholder="Enter first name"
+                disabled={isSubmitting}
+              />
+              {errors.firstName && (
+                <p className="mt-1 text-sm text-error">{errors.firstName.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="lastName" className="label">Last Name *</label>
+              <input
+                id="lastName"
+                type="text"
+                {...register('lastName')}
+                className={`input ${errors.lastName ? 'input-error' : ''}`}
+                placeholder="Enter last name"
+                disabled={isSubmitting}
+              />
+              {errors.lastName && (
+                <p className="mt-1 text-sm text-error">{errors.lastName.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="gender" className="label">Gender *</label>
+              <select
+                id="gender"
+                {...register('gender')}
+                className={`input ${errors.gender ? 'input-error' : ''}`}
+                disabled={isSubmitting}
+              >
+                <option value="">Select gender</option>
+                {genderOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+              {errors.gender && (
+                <p className="mt-1 text-sm text-error">{errors.gender.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="dateOfBirth" className="label">Date of Birth *</label>
+              <input
+                id="dateOfBirth"
+                type="date"
+                {...register('dateOfBirth')}
+                className={`input ${errors.dateOfBirth ? 'input-error' : ''}`}
+                max={new Date().toISOString().split('T')[0]}
+                disabled={isSubmitting}
+              />
+              {errors.dateOfBirth && (
+                <p className="mt-1 text-sm text-error">{errors.dateOfBirth.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="bloodGroup" className="label">Blood Group</label>
+              <input
+                id="bloodGroup"
+                type="text"
+                {...register('bloodGroup')}
+                className="input"
+                placeholder="e.g., O+, A-, B+"
+                maxLength={10}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Contact Information</h3>
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="label">Phone *</label>
+              <input
+                id="phone"
+                type="tel"
+                {...register('phone')}
+                className={`input ${errors.phone ? 'input-error' : ''}`}
+                placeholder="10 digit phone number"
+                maxLength={10}
+                disabled={isSubmitting}
+              />
+              {errors.phone && (
+                <p className="mt-1 text-sm text-error">{errors.phone.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="email" className="label">Email</label>
+              <input
+                id="email"
+                type="email"
+                {...register('email')}
+                className={`input ${errors.email ? 'input-error' : ''}`}
+                placeholder="patient@example.com"
+                maxLength={255}
+                disabled={isSubmitting}
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-error">{errors.email.message}</p>
+              )}
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="address" className="label">Address</label>
+              <textarea
+                id="address"
+                {...register('address')}
+                className="input"
+                placeholder="Full address"
+                maxLength={500}
+                rows={3}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Emergency Contact</h3>
+            </div>
+
+            <div>
+              <label htmlFor="emergencyContactName" className="label">Contact Name</label>
+              <input
+                id="emergencyContactName"
+                type="text"
+                {...register('emergencyContactName')}
+                className="input"
+                placeholder="Emergency contact name"
+                maxLength={100}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="emergencyContactPhone" className="label">Contact Phone</label>
+              <input
+                id="emergencyContactPhone"
+                type="tel"
+                {...register('emergencyContactPhone')}
+                className="input"
+                placeholder="Emergency contact phone"
+                maxLength={20}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="emergencyContactRelation" className="label">Relation</label>
+              <input
+                id="emergencyContactRelation"
+                type="text"
+                {...register('emergencyContactRelation')}
+                className="input"
+                placeholder="e.g., Spouse, Parent, Child"
+                maxLength={50}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Medical History</h3>
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="medicalHistory" className="label">Medical History</label>
+              <textarea
+                id="medicalHistory"
+                {...register('medicalHistory')}
+                className="input"
+                placeholder="Relevant medical history"
+                maxLength={2000}
+                rows={3}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="surgicalHistory" className="label">Surgical History</label>
+              <textarea
+                id="surgicalHistory"
+                {...register('surgicalHistory')}
+                className="input"
+                placeholder="Previous surgeries"
+                maxLength={2000}
+                rows={3}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="allergies" className="label">Allergies</label>
+              <textarea
+                id="allergies"
+                {...register('allergies')}
+                className="input"
+                placeholder="Known allergies"
+                maxLength={2000}
+                rows={3}
+                disabled={isSubmitting}
+              />
+            </div>
           </div>
-        </div>
+
+          <div className="card-footer flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="btn-secondary"
+              disabled={isSubmitting}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Creating...
+                </>
+              ) : (
+                'Create Patient'
+              )}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   )

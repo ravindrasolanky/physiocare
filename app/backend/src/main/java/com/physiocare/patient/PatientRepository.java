@@ -32,11 +32,11 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
         SELECT p FROM Patient p
         WHERE p.clinicId = :clinicId
         AND (:status IS NULL OR p.status = :status)
-        AND (:search IS NULL OR LOWER(p.firstName) LIKE LOWER(CONCAT('%', :search, '%'))
-             OR LOWER(p.lastName) LIKE LOWER(CONCAT('%', :search, '%'))
-             OR LOWER(p.patientUid) LIKE LOWER(CONCAT('%', :search, '%'))
-             OR p.phone LIKE CONCAT('%', :search, '%')
-             OR LOWER(p.email) LIKE LOWER(CONCAT('%', :search, '%')))
+        AND (:search IS NULL OR p.firstName LIKE %:search%
+             OR p.lastName LIKE %:search%
+             OR p.patientUid LIKE %:search%
+             OR p.phone LIKE %:search%
+             OR p.email LIKE %:search%)
         ORDER BY p.createdAt DESC
     """)
     Page<Patient> findByClinicIdWithFilters(

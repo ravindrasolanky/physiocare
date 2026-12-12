@@ -73,7 +73,7 @@ public class User {
     @Column(name = "version", nullable = false)
     private Long version = 0L;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "user_permissions",
             joinColumns = @JoinColumn(name = "user_id"),
