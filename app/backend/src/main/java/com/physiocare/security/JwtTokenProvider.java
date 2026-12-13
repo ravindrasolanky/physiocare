@@ -38,6 +38,34 @@ public class JwtTokenProvider {
         String secret = jwtProperties.getSecret();
         logger.debug("JWT secret loaded, length: {}", secret != null ? secret.length() : 0);
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        logger.debug("Key algorithm: {}, format: {}, encoded length: {}", key.getAlgorithm(), key.getFormat(), key.getEncoded().length);
+
+        // Self-validation: generate and immediately validate a token to confirm the key works in Spring context
+        String testUsername = "test-user";
+        Map<String, Object> claims = Map.of(
+                "authorities", List.of("ROLE_ADMIN"),
+                "userId", 1L,
+                "clinicId", 1L,
+                "role", "ADMIN"
+        );
+        String testToken = Jwts.builder()
+                .claims(claims)
+                .subject(testUsername)
+                .issuer(jwtProperties.getIssuer())
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + jwtProperties.getAccessTokenExpiryMs()))
+                .signWith(key)
+                .compact();
+        try {
+            Jwts.parser()
+                    .verifyWith(key)
+                    .requireIssuer(jwtProperties.getIssuer())
+                    .build()
+                    .parseSignedClaims(testToken);
+            logger.debug("Self-validation: Token generated and validated successfully in Spring context");
+        } catch (Exception e) {
+            logger.warn("Self-validation FAILED: Token generation/validation failed in Spring context - {}", e.getMessage());
+        }
     }
 
     public String generateToken(UserDetails userDetails) {
@@ -77,10 +105,12 @@ public class JwtTokenProvider {
 
     public boolean validateToken(String token) {
         try {
-            logger.debug("Validating token with issuer: {}, key length: {}, key hash: {}",
+            logger.debug("Validating token: issuer={}, keyLen={}, keyHash={}, tokenPrefix={}...tokenSuffix={}",
                 jwtProperties.getIssuer(),
                 key.getEncoded().length,
-                Arrays.hashCode(key.getEncoded()));
+                Arrays.hashCode(key.getEncoded()),
+                token != null ? token.substring(0, Math.min(20, token.length())) : "null",
+                token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
             Jwts.parser()
                     .verifyWith(key)
                     .requireIssuer(jwtProperties.getIssuer())
@@ -88,16 +118,22 @@ public class JwtTokenProvider {
                     .parseSignedClaims(token);
             logger.debug("Token validation successful");
             return true;
-        } catch (ExpiredJwtException e) {
-            logger.warn("JWT token expired: {}", e.getMessage());
+        } catch (io.jsonwebtoken.security.SecurityException | ExpiredJwtException e) {
+            logger.warn("JWT token expired or signature invalid: {} - {}", e.getClass().getSimpleName(), e.getMessage());
             return false;
-        } catch (JwtException | IllegalArgumentException e) {
-            logger.warn("JWT token validation failed: {} - {}", e.getClass().getSimpleName(), e.getMessage());
+        } catch (IllegalArgumentException e) {
+            logger.warn("JWT token validation failed - illegal argument: {} - {}", e.getClass().getSimpleName(), e.getMessage());
             return false;
         }
     }
 
     public Claims getClaims(String token) {
+        logger.debug("getClaims: parsing token with issuer={}, keyLen={}, keyHash={}, tokenPrefix={}...tokenSuffix={}",
+            jwtProperties.getIssuer(),
+            key.getEncoded().length,
+            Arrays.hashCode(key.getEncoded()),
+            token != null ? token.substring(0, Math.min(20, token.length())) : "null",
+            token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
         return Jwts.parser()
                 .verifyWith(key)
                 .requireIssuer(jwtProperties.getIssuer())
@@ -132,6 +168,11 @@ public class JwtTokenProvider {
 
     public long getRefreshTokenExpiryMs() {
         return jwtProperties.getRefreshTokenExpiryMs();
+    }
+
+    // Package-private for testing
+    SecretKey getKeyForTest() {
+        return this.key;
     }
 
     public boolean isTokenExpired(String token) {
