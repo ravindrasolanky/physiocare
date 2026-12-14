@@ -37,18 +37,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         String authHeader = request.getHeader("Authorization");
         String requestUri = request.getRequestURI();
+        String method = request.getMethod();
+        String origin = request.getHeader("Origin");
+
+        logger.debug("JWT Filter - URI: {}, Method: {}, Origin: {}, AuthHeader: {}",
+            requestUri, method, origin,
+            authHeader != null ? (authHeader.startsWith("Bearer ") ? "Bearer ***" : "Present but not Bearer") : "Missing");
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-            logger.debug("JWT token found for request: {}", requestUri);
+            String token = authHeader.substring(7).trim();
 
-            logger.debug("Attempting to validate token...");
             if (jwtTokenProvider.validateToken(token)) {
-                logger.debug("Token validated successfully");
                 String username = jwtTokenProvider.getUsername(token);
-                logger.debug("Token valid, username: {}", username);
+                logger.debug("Token valid, username: {}, loading user details", username);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-                logger.debug("User loaded: {}", username);
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
@@ -58,12 +60,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         );
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-                logger.debug("Authentication set for user: {}", username);
+                logger.debug("Authentication set in SecurityContext for user: {}", username);
             } else {
                 logger.warn("Token validation failed for request: {}", requestUri);
             }
         } else {
-            logger.debug("No Bearer token in request: {}", requestUri);
+            logger.debug("No Bearer token found in Authorization header");
         }
 
         filterChain.doFilter(request, response);

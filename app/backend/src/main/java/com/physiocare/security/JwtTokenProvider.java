@@ -82,8 +82,6 @@ public class JwtTokenProvider {
                 "role", customUserDetails.getRole()
         );
 
-        logger.debug("Generating token with key length: {}, keyHash: {}, authorities: {}",
-            key.getEncoded().length, Arrays.hashCode(key.getEncoded()), authorities);
         String token = Jwts.builder()
                 .claims(claims)
                 .subject(userDetails.getUsername())
@@ -92,7 +90,7 @@ public class JwtTokenProvider {
                 .expiration(new Date(System.currentTimeMillis() + jwtProperties.getAccessTokenExpiryMs()))
                 .signWith(key)
                 .compact();
-        logger.debug("Generated token (full): {}", token);
+        logger.debug("Generated token: keyHash={}, tokenLength={}, authoritiesCount={}", key.hashCode(), token.length(), authorities.size());
         return token;
     }
 
@@ -112,34 +110,18 @@ public class JwtTokenProvider {
                 logger.error("Key is null! Re-initializing...");
                 init();
             }
-            logger.debug("Validating token: issuer={}, keyLen={}, keyHash={}, tokenLength={}, tokenPrefix={}...tokenSuffix={}",
-                jwtProperties.getIssuer(),
-                key.getEncoded().length,
-                Arrays.hashCode(key.getEncoded()),
-                token != null ? token.length() : 0,
-                token != null ? token.substring(0, Math.min(20, token.length())) : "null",
-                token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
 
-            // Try legacy parser API as fallback (jjwt 0.12.x compatibility)
-            try {
-                Jwts.parser()
-                        .verifyWith(key)
-                        .requireIssuer(jwtProperties.getIssuer())
-                        .build()
-                        .parseSignedClaims(token);
-                logger.debug("Token validation successful (new API)");
-                return true;
-            } catch (io.jsonwebtoken.security.SecurityException e) {
-                // Fallback to legacy API
-                logger.debug("New API failed, trying legacy API: {}", e.getMessage());
-                Jwts.parser()
-                        .setSigningKey(key)
-                        .requireIssuer(jwtProperties.getIssuer())
-                        .build()
-                        .parseClaimsJws(token);
-                logger.debug("Token validation successful (legacy API)");
-                return true;
-            }
+            logger.debug("Validating token: keyHash={}, tokenLength={}, tokenStart={}",
+                key.hashCode(), token.length(), token.length() > 30 ? token.substring(0, 30) : token);
+
+            // Use jjwt 0.12.x parser API
+            Jwts.parser()
+                    .verifyWith(key)
+                    .requireIssuer(jwtProperties.getIssuer())
+                    .build()
+                    .parseSignedClaims(token);
+            logger.debug("Token validation successful");
+            return true;
         } catch (io.jsonwebtoken.security.SecurityException | ExpiredJwtException e) {
             logger.warn("JWT token expired or signature invalid: {} - {}", e.getClass().getSimpleName(), e.getMessage());
             return false;
@@ -150,13 +132,6 @@ public class JwtTokenProvider {
     }
 
     public Claims getClaims(String token) {
-        logger.debug("getClaims: parsing token with issuer={}, keyLen={}, keyHash={}, tokenLength={}, tokenPrefix={}...tokenSuffix={}",
-            jwtProperties.getIssuer(),
-            key.getEncoded().length,
-            Arrays.hashCode(key.getEncoded()),
-            token != null ? token.length() : 0,
-            token != null ? token.substring(0, Math.min(20, token.length())) : "null",
-            token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
         return Jwts.parser()
                 .verifyWith(key)
                 .requireIssuer(jwtProperties.getIssuer())
