@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "spring-boot-skills-spring-boot-4-spring-security-jwt": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-14T09:02:51.632Z",
+      "platform": "opencode"
+    }
+  }
+}

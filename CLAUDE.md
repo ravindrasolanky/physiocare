@@ -23,6 +23,9 @@ This project implements the **PhysioCare** Physiotherapy & Rehabilitation Center
 
 ## Key Reference Paths
 
+### Environment Notes
+- **Environment Commands & Config**: `docs/ENVIRONMENT_NOTES.md` - Working commands, credentials, API endpoints, JWT details, and test payloads for Windows PowerShell
+
 ### Specification Documents (11 files)
 - **Primary**: `spec/` (source of truth)
   - `spec/00_overview_and_architecture.md` - System architecture, tech stack, identifiers, security

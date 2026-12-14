@@ -24,8 +24,7 @@ export function PatientsPage() {
     if (status) params.status = status
     if (gender) params.gender = gender
 
-    const response = await patientApi.list(params)
-    return response.data
+    return await patientApi.list(params)
   }
 
   const { data, isLoading, error, refetch } = useQuery({

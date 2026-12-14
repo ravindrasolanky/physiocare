@@ -37,6 +37,7 @@ export interface PatientUpdateRequest {
   medicalHistory?: string
   surgicalHistory?: string
   allergies?: string
+  status?: 'ACTIVE' | 'DISCHARGED' | 'INACTIVE'
 }
 
 export interface PatientListItem {
@@ -108,41 +109,41 @@ export const patientApi = {
 
     const query = searchParams.toString()
     const response = await apiClient.get<PatientPage>(`/patients${query ? `?${query}` : ''}`)
-    return response
+    return response.data
   },
 
   getById: async (id: number) => {
     const response = await apiClient.get<PatientDetail>(`/patients/${id}`)
-    return response
+    return response.data
   },
 
   getByUid: async (patientUid: string) => {
     const response = await apiClient.get<PatientDetail>(`/patients/uid/${patientUid}`)
-    return response
+    return response.data
   },
 
   create: async (data: PatientCreateRequest) => {
     const response = await apiClient.post<PatientDetail>('/patients', data)
-    return response
+    return response.data
   },
 
   update: async (id: number, data: PatientUpdateRequest) => {
     const response = await apiClient.put<PatientDetail>(`/patients/${id}`, data)
-    return response
+    return response.data
   },
 
   delete: async (id: number) => {
     const response = await apiClient.delete(`/patients/${id}`)
-    return response
+    return response.data
   },
 
   count: async (clinicId: number) => {
     const response = await apiClient.get<number>(`/patients/count?clinicId=${clinicId}`)
-    return response
+    return response.data
   },
 
   countByStatus: async (status: string, clinicId: number) => {
     const response = await apiClient.get<number>(`/patients/count/status/${status}?clinicId=${clinicId}`)
-    return response
+    return response.data
   },
 }

@@ -46,7 +46,7 @@ describe('patientApi', () => {
         },
       };
 
-      mockedApiClient.get.mockResolvedValue(mockResponse);
+      mockedApiClient.get.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.list({});
 
@@ -65,7 +65,7 @@ describe('patientApi', () => {
         },
       };
 
-      mockedApiClient.get.mockResolvedValue(mockResponse);
+      mockedApiClient.get.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.list({ search: 'john', page: 1, size: 10, status: 'ACTIVE' });
 
@@ -103,7 +103,7 @@ describe('patientApi', () => {
         updatedAt: '2026-01-15T10:00:00',
       };
 
-      mockedApiClient.get.mockResolvedValue(mockResponse);
+      mockedApiClient.get.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.getById(1);
 
@@ -141,7 +141,7 @@ describe('patientApi', () => {
         updatedAt: '2026-01-15T10:00:00',
       };
 
-      mockedApiClient.get.mockResolvedValue(mockResponse);
+      mockedApiClient.get.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.getByUid('PHY-2026-0001');
 
@@ -199,7 +199,7 @@ describe('patientApi', () => {
         updatedAt: '2026-01-15T10:00:00',
       };
 
-      mockedApiClient.post.mockResolvedValue(mockResponse);
+      mockedApiClient.post.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.create(createData);
 
@@ -242,7 +242,7 @@ describe('patientApi', () => {
         updatedAt: '2026-01-15T11:00:00',
       };
 
-      mockedApiClient.put.mockResolvedValue(mockResponse);
+      mockedApiClient.put.mockResolvedValue({ data: mockResponse });
 
       const result = await patientApi.update(1, updateData);
 
@@ -253,7 +253,7 @@ describe('patientApi', () => {
 
   describe('delete', () => {
     it('calls delete endpoint', async () => {
-      mockedApiClient.delete.mockResolvedValue(undefined);
+      mockedApiClient.delete.mockResolvedValue({ data: undefined });
 
       await patientApi.delete(1);
 
@@ -263,7 +263,7 @@ describe('patientApi', () => {
 
   describe('count', () => {
     it('calls count endpoint', async () => {
-      mockedApiClient.get.mockResolvedValue(5);
+      mockedApiClient.get.mockResolvedValue({ data: 5 });
 
       const result = await patientApi.count(1);
 
@@ -274,7 +274,7 @@ describe('patientApi', () => {
 
   describe('countByStatus', () => {
     it('calls countByStatus endpoint', async () => {
-      mockedApiClient.get.mockResolvedValue(3);
+      mockedApiClient.get.mockResolvedValue({ data: 3 });
 
       const result = await patientApi.countByStatus('ACTIVE', 1);
 
