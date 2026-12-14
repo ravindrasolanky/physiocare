@@ -1,4 +1,5 @@
 import { apiClient } from '@/stores/authStore'
+import { useAuthStore } from '@/stores/authStore'
 
 export interface PatientCreateRequest {
   firstName: string
@@ -99,7 +100,11 @@ export interface PatientFilterParams {
 
 export const patientApi = {
   list: async (params: PatientFilterParams = {}) => {
+    const { user } = useAuthStore.getState()
+    const clinicId = user?.clinicId
+
     const searchParams = new URLSearchParams()
+    if (clinicId) searchParams.set('clinicId', String(clinicId))
     if (params.search) searchParams.set('search', params.search)
     if (params.status) searchParams.set('status', params.status)
     if (params.gender) searchParams.set('gender', params.gender)

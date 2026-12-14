@@ -1,22 +1,30 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { patientApi } from './patientApi';
-import { apiClient } from '@/stores/authStore';
+import { apiClient, useAuthStore } from '@/stores/authStore';
 
-// Mock the apiClient
-vi.mock('@/stores/authStore', () => ({
-  apiClient: {
-    get: vi.fn(),
-    post: vi.fn(),
-    put: vi.fn(),
-    delete: vi.fn(),
-  },
-}));
+// Mock the authStore
+vi.mock('@/stores/authStore', () => {
+  return {
+    useAuthStore: {
+      getState: vi.fn(() => ({ user: { clinicId: 1 } })),
+    },
+    apiClient: {
+      get: vi.fn(),
+      post: vi.fn(),
+      put: vi.fn(),
+      delete: vi.fn(),
+    },
+  };
+});
 
 const mockedApiClient = vi.mocked(apiClient);
+const mockedUseAuthStore = vi.mocked(useAuthStore);
 
 describe('patientApi', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Reset the useAuthStore mock to return the user with clinicId
+    mockedUseAuthStore.getState.mockReturnValue({ user: { clinicId: 1 } });
   });
 
   afterEach(() => {
@@ -50,7 +58,7 @@ describe('patientApi', () => {
 
       const result = await patientApi.list({});
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/patients');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/patients?clinicId=1');
       expect(result).toEqual(mockResponse);
     });
 
@@ -69,7 +77,7 @@ describe('patientApi', () => {
 
       const result = await patientApi.list({ search: 'john', page: 1, size: 10, status: 'ACTIVE' });
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/patients?search=john&status=ACTIVE&page=1&size=10');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/patients?clinicId=1&search=john&status=ACTIVE&page=1&size=10');
       expect(result).toEqual(mockResponse);
     });
   });
