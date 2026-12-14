@@ -130,3 +130,24 @@ logging:
     file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
   file:
     name: logs/physiocare.log
+
+# SpringDoc OpenAPI / Swagger UI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    display-request-duration: true
+    try-it-out-enabled: true
+    filter: true
+    groups-order: DESC
+    operations-sorter: method
+    tags-sorter: alpha
+    deep-linking: true
+    default-models-expand-depth: 2
+    default-model-expand-depth: 2
+  packages-to-scan: com.physiocare
+  paths-to-match: /api/v1/**
+  show-actuator: true

@@ -71,16 +71,19 @@ public class JwtTokenProvider {
     public String generateToken(UserDetails userDetails) {
         CustomUserDetails customUserDetails = (CustomUserDetails) userDetails;
 
+        List<String> authorities = userDetails.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.toList());
+
         Map<String, Object> claims = Map.of(
-                "authorities", userDetails.getAuthorities().stream()
-                        .map(GrantedAuthority::getAuthority)
-                        .collect(Collectors.toList()),
+                "authorities", authorities,
                 "userId", customUserDetails.getUserId(),
                 "clinicId", customUserDetails.getClinicId(),
                 "role", customUserDetails.getRole()
         );
 
-        logger.debug("Generating token with key length: {}", key.getEncoded().length);
+        logger.debug("Generating token with key length: {}, keyHash: {}, authorities: {}",
+            key.getEncoded().length, Arrays.hashCode(key.getEncoded()), authorities);
         String token = Jwts.builder()
                 .claims(claims)
                 .subject(userDetails.getUsername())
@@ -89,7 +92,7 @@ public class JwtTokenProvider {
                 .expiration(new Date(System.currentTimeMillis() + jwtProperties.getAccessTokenExpiryMs()))
                 .signWith(key)
                 .compact();
-        logger.debug("Generated token: {}", token.substring(0, Math.min(50, token.length())) + "...");
+        logger.debug("Generated token (full): {}", token);
         return token;
     }
 
@@ -105,19 +108,38 @@ public class JwtTokenProvider {
 
     public boolean validateToken(String token) {
         try {
-            logger.debug("Validating token: issuer={}, keyLen={}, keyHash={}, tokenPrefix={}...tokenSuffix={}",
+            if (key == null) {
+                logger.error("Key is null! Re-initializing...");
+                init();
+            }
+            logger.debug("Validating token: issuer={}, keyLen={}, keyHash={}, tokenLength={}, tokenPrefix={}...tokenSuffix={}",
                 jwtProperties.getIssuer(),
                 key.getEncoded().length,
                 Arrays.hashCode(key.getEncoded()),
+                token != null ? token.length() : 0,
                 token != null ? token.substring(0, Math.min(20, token.length())) : "null",
                 token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
-            Jwts.parser()
-                    .verifyWith(key)
-                    .requireIssuer(jwtProperties.getIssuer())
-                    .build()
-                    .parseSignedClaims(token);
-            logger.debug("Token validation successful");
-            return true;
+
+            // Try legacy parser API as fallback (jjwt 0.12.x compatibility)
+            try {
+                Jwts.parser()
+                        .verifyWith(key)
+                        .requireIssuer(jwtProperties.getIssuer())
+                        .build()
+                        .parseSignedClaims(token);
+                logger.debug("Token validation successful (new API)");
+                return true;
+            } catch (io.jsonwebtoken.security.SecurityException e) {
+                // Fallback to legacy API
+                logger.debug("New API failed, trying legacy API: {}", e.getMessage());
+                Jwts.parser()
+                        .setSigningKey(key)
+                        .requireIssuer(jwtProperties.getIssuer())
+                        .build()
+                        .parseClaimsJws(token);
+                logger.debug("Token validation successful (legacy API)");
+                return true;
+            }
         } catch (io.jsonwebtoken.security.SecurityException | ExpiredJwtException e) {
             logger.warn("JWT token expired or signature invalid: {} - {}", e.getClass().getSimpleName(), e.getMessage());
             return false;
@@ -128,10 +150,11 @@ public class JwtTokenProvider {
     }
 
     public Claims getClaims(String token) {
-        logger.debug("getClaims: parsing token with issuer={}, keyLen={}, keyHash={}, tokenPrefix={}...tokenSuffix={}",
+        logger.debug("getClaims: parsing token with issuer={}, keyLen={}, keyHash={}, tokenLength={}, tokenPrefix={}...tokenSuffix={}",
             jwtProperties.getIssuer(),
             key.getEncoded().length,
             Arrays.hashCode(key.getEncoded()),
+            token != null ? token.length() : 0,
             token != null ? token.substring(0, Math.min(20, token.length())) : "null",
             token != null && token.length() > 20 ? token.substring(token.length() - 20) : "");
         return Jwts.parser()

@@ -497,6 +497,51 @@ class PatientIntegrationTest {
 - **Git**: Conventional commits, feature branches
 - **CI**: GitHub Actions / Maven verify
 
+### API Documentation (OpenAPI 3.1 / Swagger)
+
+**Configuration**: SpringDoc OpenAPI 2.8.0 configured in `OpenApiConfig.java`
+
+**Access Points**:
+- Swagger UI: `http://localhost:8089/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8089/v3/api-docs`
+- OpenAPI YAML: `http://localhost:8089/v3/api-docs.yaml`
+
+**Standards for New Endpoints**:
+1. **Class-level**: `@Tag(name = "ResourceName", description = "Description")` on every controller
+2. **Method-level**: `@Operation(summary = "...", description = "...")` on every endpoint
+3. **Parameters**: `@Parameter(description = "...")` for path/query params
+4. **Responses**: `@ApiResponses` with `@ApiResponse` for each expected status code
+5. **Request Body**: `@io.swagger.v3.oas.annotations.parameters.RequestBody` with `@Content` and `@Schema`
+6. **Security**: Endpoints secured with `@PreAuthorize` automatically appear as secured in Swagger
+7. **DTOs**: Use `@Schema(description = "...")` on record fields for field-level documentation
+
+**Example Controller Template**:
+```java
+@RestController
+@RequestMapping("/api/v1/resource")
+@Tag(name = "Resource", description = "Resource management")
+public class ResourceController {
+    
+    @GetMapping
+    @PreAuthorize("hasAuthority('RESOURCE_READ')")
+    @Operation(summary = "List resources", description = "Paginated, searchable list")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Paged list",
+                content = @Content(schema = @Schema(implementation = ResourceListDTO.class))),
+        @ApiResponse(responseCode = "401", description = "Unauthorized"),
+        @ApiResponse(responseCode = "403", description = "Forbidden")
+    })
+    public ResponseEntity<Page<ResourceListDTO>> list(ResourceFilterDTO filter, Pageable pageable) {
+        return ResponseEntity.ok(service.findAll(filter, pageable));
+    }
+}
+```
+
+**Authentication in Swagger UI**:
+1. Click "Authorize" button (top right)
+2. Enter: `Bearer <accessToken>` (get token from POST `/api/v1/auth/login`)
+3. All secured endpoints will now include the Authorization header
+
 ---
 
 ## Testing Requirements
@@ -540,9 +585,9 @@ class PatientIntegrationTest {
 ### Backend
 ```bash
 cd app/backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 # or
-./mvnw verify  # runs tests + build
+mvn verify  # runs tests + build
 ```
 
 ### Frontend

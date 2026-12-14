@@ -1,1 +1,0 @@
-SELECT username, active FROM users;
